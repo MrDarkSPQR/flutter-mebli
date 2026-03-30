@@ -6,6 +6,7 @@ import 'Pages/home_page.dart';
 // import 'Pages/login_page.dart';
 // import 'Pages/register_page.dart';
 // import 'Pages/detail_page.dart';
+// import 'Pages/loading_screen.dart';
 void main() {
   runApp(const MyApp());
 }
@@ -16,11 +17,32 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter-mebli',
+      title: 'Flutter-app',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
+      builder: (context, child) {
+        return Scaffold(
+          backgroundColor: const Color(0xFF2C2C2C),
+          body: Center(
+            child: Container(
+              width: 375,
+              height: 812,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border.all(color: Colors.black, width: 4),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: child,
+              ),
+            ),
+          ),
+        );
+      },
+      // home:  const LoadingScreen(),
       home: const HomePage(),
       // home: const CartPage(),
       // home: const CatalogPage(),
