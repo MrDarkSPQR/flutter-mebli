@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 
-// import 'Pages/home_page.dart';
-// import 'Pages/cart_page.dart';
-// import 'Pages/catalog_page.dart';
-// import 'Pages/login_page.dart';
+import 'Pages/home_page.dart';
+import 'Pages/cart_page.dart';
+import 'Pages/catalog_page.dart';
+import 'Pages/login_page.dart';
 import 'Pages/register_page.dart';
-// import 'Pages/detail_page.dart';
-// import 'Pages/loading_screen.dart';
-// import 'Pages/ver_page.dart';
-// import 'Pages/num_page.dart';
+import 'Pages/detail_page.dart';
+import 'Pages/loading_screen.dart';
+import 'Pages/ver_page.dart';
+import 'Pages/num_page.dart';
+import 'Pages/tab_bar.dart';
 void main() {
   runApp(const MyApp());
 }
@@ -44,12 +45,25 @@ class MyApp extends StatelessWidget {
           ),
         );
       },
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const LoadingScreen(),
+        '/login': (context) => const LoginPage(),
+        '/num': (context) => const NumPage(),
+        '/ver': (context) => const VerPage(),
+        '/register': (context) => const RegisterPage(),
+        '/home': (context) => const HomePage(),
+        '/catalog': (context) => const CatalogPage(),
+        '/detail': (context) => const DetailPage(),
+        '/cart': (context) => const CartPage(),
+        '/customTabBar': (context) => const CustomBottomNavigationBar(),
+      },
       // home:  const LoadingScreen(),
       // home: const HomePage(),
       // home: const CartPage(),
       // home: const CatalogPage(),
       // home: const LoginPage(),
-      home: const RegisterPage(),
+      // home: const RegisterPage(),
       // home: const NumPage(),
       // home: const DetailPage(),
       // home: const VerPage(),

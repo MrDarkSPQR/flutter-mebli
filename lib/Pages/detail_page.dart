@@ -12,7 +12,9 @@ class DetailPage extends StatelessWidget {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pop(context); 
+          },
         ),
         title: const Text(
           'Product Details',
@@ -79,8 +81,6 @@ class DetailPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    
-                    // ВИПРАВЛЕНИЙ БЛОК: прибрано жорсткі розміри SizedBox для тексту
                     const Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -102,7 +102,6 @@ class DetailPage extends StatelessWidget {
                         ),
                       ],
                     ),
-                    
                     const SizedBox(height: 20),
                     const Row(
                       children: [

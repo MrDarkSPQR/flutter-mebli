@@ -12,7 +12,9 @@ class NumPage extends StatelessWidget {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pop(context);
+          },
         ),
       ),
       body: Padding(
@@ -54,9 +56,9 @@ class NumPage extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Image.asset('assets/reg_call.png', width: 24, height: 24),
+                  const Icon(Icons.phone_outlined, color: Color(0xFF7C7C7C), size: 24),
                   const SizedBox(width: 12),
-                  Image.asset('assets/reg_bang.png', width: 24, height: 24),
+                  Image.asset('assets/reg_bang.png', width: 32, height: 24),
                   const SizedBox(width: 12),
                   const Expanded(
                     child: TextField(
@@ -77,7 +79,9 @@ class NumPage extends StatelessWidget {
                 width: 343,
                 height: 48,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/login');
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF6CC51D),
                     shape: RoundedRectangleBorder(

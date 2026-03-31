@@ -12,7 +12,9 @@ class VerPage extends StatelessWidget {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pop(context); 
+          },
         ),
       ),
       body: Padding(
@@ -91,7 +93,9 @@ class VerPage extends StatelessWidget {
                 width: 343,
                 height: 48,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.pushNamedAndRemoveUntil(context, '/customTabBar', (route) => false);
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF6CC51D),
                     shape: RoundedRectangleBorder(

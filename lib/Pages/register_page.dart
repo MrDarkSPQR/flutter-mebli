@@ -12,7 +12,9 @@ class RegisterPage extends StatelessWidget {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pop(context); 
+          },
         ),
         title: const Text(
           'Choose a Password',
@@ -57,7 +59,9 @@ class RegisterPage extends StatelessWidget {
                 width: double.infinity,
                 height: 48,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.pushReplacementNamed(context, '/login'); 
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF6CC51D),
                     shape: RoundedRectangleBorder(

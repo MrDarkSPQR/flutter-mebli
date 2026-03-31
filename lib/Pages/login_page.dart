@@ -12,7 +12,9 @@ class LoginPage extends StatelessWidget {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pop(context); 
+          },
         ),
       ),
       body: Padding(
@@ -64,21 +66,30 @@ class LoginPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'Forgot Password?',
-              style: TextStyle(
-                color: Color(0xFFF37A20),
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
+            
+            GestureDetector(
+              onTap: () {
+                Navigator.pushNamed(context, '/register'); 
+              },
+              child: const Text(
+                'Forgot Password?',
+                style: TextStyle(
+                  color: Color(0xFFF37A20),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
+            
             const Spacer(),
             Center(
               child: SizedBox(
                 width: 343,
                 height: 48,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/ver'); 
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF6CC51D),
                     shape: RoundedRectangleBorder(
