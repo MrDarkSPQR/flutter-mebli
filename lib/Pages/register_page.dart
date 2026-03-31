@@ -14,67 +14,47 @@ class RegisterPage extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {},
         ),
+        title: const Text(
+          'Choose a Password',
+          style: TextStyle(
+            color: Color(0xFF181725),
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        titleSpacing: 0,
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Image.asset(
-                'assets/reg.png',
-                width: 353,
-                height: 293,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 10),
+              const Text(
+                'For the security & safety please choose a\npassword',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Color(0xFF7C7C7C),
+                  height: 1.5,
+                ),
               ),
-            ),
-            const SizedBox(height: 20),
-            const Text(
-              'Enter your mobile number',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF181725),
+              const SizedBox(height: 16),
+              Center(
+                child: Image.asset(
+                  'assets/realregimage.png',
+                  width: 263,
+                  height: 344,
+                  fit: BoxFit.contain,
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              'We need to verify you. We will send you a one time verification code.',
-              style: TextStyle(
-                fontSize: 14,
-                color: Color(0xFF7C7C7C),
-                height: 1.5,
-              ),
-            ),
-            const SizedBox(height: 30),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              decoration: BoxDecoration(
-                color: const Color(0xFFF2F3F2),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Row(
-                children: [
-                  Image.asset('assets/reg_call.png', width: 24, height: 24),
-                  const SizedBox(width: 12),
-                  Image.asset('assets/reg_bang.png', width: 24, height: 24),
-                  const SizedBox(width: 12),
-                  const Expanded(
-                    child: TextField(
-                      decoration: InputDecoration(
-                        hintText: 'Phone Number',
-                        hintStyle: TextStyle(fontSize: 16, color: Color(0xFF7C7C7C)),
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.symmetric(vertical: 18),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const Spacer(),
-            Center(
-              child: SizedBox(
-                width: 343,
+              const SizedBox(height: 16),
+              _buildPasswordField('Password'),
+              const SizedBox(height: 16),
+              _buildPasswordField('Confirm Password'),
+              const SizedBox(height: 40),
+              SizedBox(
+                width: double.infinity,
                 height: 48,
                 child: ElevatedButton(
                   onPressed: () {},
@@ -90,7 +70,7 @@ class RegisterPage extends StatelessWidget {
                     children: [
                       SizedBox(width: 24),
                       Text(
-                        'Next',
+                        'Finish, Good to go',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -102,9 +82,29 @@ class RegisterPage extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 40),
-          ],
+              const SizedBox(height: 24),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPasswordField(String hintText) {
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFFF2F3F2),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: TextField(
+        obscureText: true,
+        decoration: InputDecoration(
+          prefixIcon: const Icon(Icons.lock_outline, color: Color(0xFF7C7C7C)),
+          suffixIcon: const Icon(Icons.visibility_outlined, color: Color(0xFF7C7C7C)),
+          hintText: hintText,
+          hintStyle: const TextStyle(fontSize: 16, color: Color(0xFF7C7C7C)),
+          border: InputBorder.none,
+          contentPadding: const EdgeInsets.symmetric(vertical: 18),
         ),
       ),
     );

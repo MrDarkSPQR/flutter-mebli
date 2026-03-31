@@ -11,21 +11,19 @@ class LoadingScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Твоя картинка кошика
             Image.asset(
-              'assets/icon.png', // Якщо ти створив папку images, то шлях буде 'assets/images/logo.png'
+              'assets/icon.png', 
               width: 140,
               height: 140,
             ),
-            const SizedBox(height: 24), // Відступ між картинкою і текстом
-            // Текст під картинкою
+            const SizedBox(height: 24), 
             const Text(
               "Grocery Plus",
               style: TextStyle(
-                fontFamily: 'Poppins', // Якщо шрифт не підключений, Флатер просто візьме стандартний
+                fontFamily: 'Poppins', 
                 fontSize: 25,
-                fontWeight: FontWeight.w500, // Це і є Medium
-                color: Color(0xFF2A2A30), // Темно-сизуватий колір з макета
+                fontWeight: FontWeight.w500, 
+                color: Color(0xFF2A2A30), 
               ),
             ),
           ],

@@ -72,6 +72,20 @@ flutter:
   - assets/item5.png
   - assets/item6.png
 
+  - assets/item_c1.png
+  - assets/item_c2.png
+  - assets/item_c3.png
+  - assets/item_c4.png
+  - assets/item_c5.png
+  - assets/item_c6.png
+
+  - assets/productdano1.png
+  - assets/productdano2.png
+  - assets/productnido1.png
+
+  - assets/image_ver.png
+  - assets/realregimage.png
+
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
   
